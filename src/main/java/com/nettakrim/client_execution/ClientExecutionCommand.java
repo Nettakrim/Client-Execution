@@ -7,6 +7,8 @@ import com.mojang.brigadier.tree.LiteralCommandNode;
 import com.mojang.brigadier.tree.RootCommandNode;
 import java.util.Iterator;
 import java.util.function.BiConsumer;
+
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
@@ -21,7 +23,7 @@ public class ClientExecutionCommand implements Command<CommandSourceStack> {
 
         LiteralCommandNode<CommandSourceStack> clientExecutionNode = Commands
                 .literal(name)
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
                 .then(
                         Commands.argument("targets", EntityArgument.players())
                                 .then(
